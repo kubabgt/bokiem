@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bokiem: drift 3D</title>
+<meta name="description" content="Gra driftingowa 3D w przeglądarce. Pięć aut, trzy trasy, dym spod kół i powtórka z kamer przy trasie.">
+<meta name="theme-color" content="#1d1426">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d1426'/><path d='M5 27C9 15 15 10 28 8M5 20C9 11 14 6 24 4' fill='none' stroke='%23ff6b1a' stroke-width='4'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="Widok gry"></canvas>
+<section id="menu">
+  <header><h1>Bokiem</h1><svg id="tyre" viewBox="0 0 300 26" aria-hidden="true"><path d="M2 20C70 4 190 2 298 8M10 25C84 10 196 8 298 15"/></svg></header>
+  <div id="maps" role="radiogroup" aria-label="Trasa"></div>
+  <div id="garage">
+    <div id="pick"><button id="prev" aria-label="Poprzednie auto">◀</button><div><b id="c-name"></b><span id="c-about"></span></div><button id="next" aria-label="Następne auto">▶</button></div>
+    <div class="row"><span>Lakier</span><div id="paint" class="dots"></div></div>
+    <div class="row"><span>Dym</span><div id="smoke" class="dots"></div></div>
+    <div class="row"><span>Skrzydło</span><button id="wing" class="sw" role="switch" aria-label="Skrzydło"><i></i></button></div>
+    <div class="row"><span>Pomoc w poślizgu<small>Kontruje i pilnuje, żeby auto się nie obróciło.</small></span><button id="help" class="sw" role="switch" aria-label="Pomoc w poślizgu"><i></i></button></div>
+  </div>
+  <footer><button id="learn">Nauka driftu</button><button id="play">Jedź</button></footer>
+</section>
+<section id="hud" hidden>
+  <div id="h-left"><span id="h-lab">Punkty</span><b id="h-total">0</b><small id="h-sub"></small><canvas id="mini" width="300" height="300" aria-hidden="true"></canvas></div>
+  <div id="h-chain" hidden><b id="h-pts"></b><i id="h-mult"></i></div>
+  <ol id="news" role="status"></ol>
+  <div id="h-dash"><svg id="arc" viewBox="0 0 220 122" aria-hidden="true"><path class="bg" d="M18 112A92 92 0 01202 112"/><path class="ok" d="M31 64A92 92 0 0170 29M150 29A92 92 0 01189 64"/><line id="needle" x1="110" y1="112" x2="110" y2="34"/></svg><b id="h-ang">0°</b><span id="h-speed"></span></div>
+  <nav><button id="b-cam">Kamera</button><button id="b-sound" aria-pressed="true">Dźwięk</button><button id="b-again">Od nowa</button><button id="b-exit">Garaż</button></nav>
+  <p id="tip" role="status" hidden></p>
+  <div id="touch"><span><button data-hold="left" aria-label="Skręć w lewo">◀</button><button data-hold="right" aria-label="Skręć w prawo">▶</button></span><span><button data-hold="brake">Hamulec</button><button data-hold="hand">Ręczny</button><button data-hold="gas">Gaz</button></span></div>
+</section>
+<section id="end" hidden aria-labelledby="e-head"><h2 id="e-head"></h2><b id="e-total"></b><p id="e-next"></p><dl id="e-list"></dl><div><button id="e-again">Jeszcze raz</button><button id="e-replay">Powtórka</button><button id="e-exit">Garaż</button></div></section>
+<section id="film" hidden><span>Powtórka</span><input type="range" id="f-time" min="0" max="1000" value="0" aria-label="Miejsce w powtórce"><button id="f-slow" aria-pressed="false">Zwolnij</button><button id="f-exit">Zakończ</button></section>
+<p id="nogl" hidden>Ta przeglądarka nie ma WebGL2, a bez niego gra nie ruszy. Spróbuj w aktualnym Chrome, Edge, Firefoksie albo Safari.</p>
+<script type="module" src="js/gra.js"></script>
+</body>
+</html>
